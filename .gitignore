@@ -10,3 +10,4 @@ dist/
 target/
 coverage/
 __pycache__/
+.venv/

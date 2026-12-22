@@ -1,0 +1,19 @@
+{
+  "id": "exemplo-fonte-sintetica-001",
+  "url": "https://example.invalid/fonte-sintetica",
+  "jurisdiction": {"country": "ZZ", "level": "unknown", "subdivision": null},
+  "sourceType": "other",
+  "title": "Registro inteiramente fictício para teste de schema",
+  "queriedAt": "2026-12-22T12:00:00Z",
+  "publishedAt": null,
+  "version": null,
+  "effectivePeriod": {"from": null, "to": null, "status": "unknown"},
+  "artifactSha256": null,
+  "licenseStatus": "unknown",
+  "licenseEvidenceUrl": null,
+  "verificationStatus": "unverified",
+  "verifiedAt": null,
+  "reviewer": null,
+  "notes": "Não corresponde a ato, fonte ou jurisdição real.",
+  "synthetic": true
+}

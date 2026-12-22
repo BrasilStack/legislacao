@@ -14,3 +14,16 @@
 Catálogo de fontes oficiais, vigência e evidências.
 
 Projeto em planejamento; não utilizar como fonte oficial ou em produção.
+
+## Modelo de proveniência em proposta
+
+`docs/schemas/fonte-evidencia.v1.schema.json` define metadados de origem, jurisdição, versão, consulta, vigência, hash, licença e estado de verificação. `examples/fonte-sintetica.json` é fictício e não descreve ato ou fonte real. O schema não valida autenticidade, interpretação ou vigência jurídica.
+
+Para executar os testes offline do schema:
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+pip install -r requirements-dev.txt
+python -m unittest discover -s tests -v
+```

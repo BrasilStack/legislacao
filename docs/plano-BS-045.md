@@ -30,7 +30,7 @@ Com `jsonschema==4.26.0` instalado:
 python -m unittest discover -s tests -v
 ```
 
-Resultado local: 12 testes passaram, cobrindo schema de fontes, estrutura do pacote, referências de fonte, uso de valores como texto, estado bloqueado para cobertura documental incompleta, conflitos, períodos desconhecidos e proibição de estado validado na versão do contrato. `git diff --check` passou.
+Resultado local: 13 testes passaram, cobrindo schema de fontes, estrutura do pacote, referências de fonte, uso de valores como texto, estado bloqueado para cobertura documental incompleta, conflitos, períodos desconhecidos e proibição de estado validado na versão do contrato. `git diff --check` passou.
 
 Revisão automática independente recalculou os hashes dos cinco PDFs (Resolução 61 e Atos 4, 7, 12 e 15); os valores coincidiram. O índice HTML é mutável: não é norma e não tem hash reproduzível porque o snapshot não foi preservado.
 

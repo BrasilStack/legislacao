@@ -45,6 +45,12 @@ class TransicaoRtcPackageTests(unittest.TestCase):
         errors = list(self.validator.evolve(schema=self.schema["properties"]["records"]["items"]).iter_errors(invalid))
         self.assertTrue(errors)
 
+    def test_empty_record_scope_is_rejected(self):
+        record = next(r for r in self.package["records"] if r["id"] == "cbs-reference-2027")
+        invalid = {**record, "scope": ""}
+        errors = list(self.validator.evolve(schema=self.schema["properties"]["records"]["items"]).iter_errors(invalid))
+        self.assertTrue(errors)
+
     def test_unknown_record_period_requires_blocked_status(self):
         record = next(r for r in self.package["records"] if r["id"] == "cbs-reference-2027")
         invalid = {**record, "period": {"from": None, "to": None, "status": "unknown"}}

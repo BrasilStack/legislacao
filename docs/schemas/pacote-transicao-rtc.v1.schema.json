@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:brasilstack:contrato:pacote-transicao-rtc:1.0",
+  "title": "Pacote de fontes e dados da transição RTC (rascunho)",
+  "description": "Índice versionado de fontes e registros de transição. Não valida interpretação, vigência ou aplicação jurídica.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "packageVersion", "generatedAt", "status", "sources", "records"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "packageVersion": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+-draft\\.[0-9]+$"},
+    "generatedAt": {"type": "string", "format": "date-time"},
+    "status": {"enum": ["rascunho", "revisao_especialista", "bloqueado"]},
+    "sources": {
+      "type": "array", "minItems": 1,
+      "items": {"$ref": "fonte-evidencia.v1.schema.json"}
+    },
+    "records": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "kind", "subject", "authority", "jurisdiction", "scope", "period", "valueText", "sourceIds", "sourceArticles", "status", "notes"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$"},
+          "kind": {"enum": ["reference-rate", "reducer", "document-obligation", "payment-deadline"]},
+          "subject": {"type": "string", "minLength": 1, "maxLength": 200},
+          "authority": {"type": "string", "minLength": 1, "maxLength": 200},
+          "jurisdiction": {"type": "string", "minLength": 1, "maxLength": 100},
+          "scope": {"type": "string", "minLength": 1, "maxLength": 2000},
+          "period": {
+            "type": "object", "additionalProperties": false,
+            "required": ["from", "to", "status"],
+            "properties": {
+              "from": {"type": ["string", "null"], "format": "date"},
+              "to": {"type": ["string", "null"], "format": "date"},
+              "status": {"enum": ["known", "unknown", "not-applicable"]}
+            }
+          },
+          "valueText": {"type": ["string", "null"], "maxLength": 500},
+          "sourceIds": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+          "sourceArticles": {"type": "array", "maxItems": 20, "uniqueItems": true, "description": "Artigos efetivamente identificados; vazio somente em registro bloqueado por mapeamento pendente.", "items": {"type": "string", "minLength": 1, "maxLength": 80}},
+          "status": {"enum": ["revisao_especialista", "bloqueado"]},
+          "notes": {"type": "string", "minLength": 1, "maxLength": 2000}
+        },
+        "allOf": [
+          {
+            "if": {"properties": {"status": {"const": "bloqueado"}}, "required": ["status"]},
+            "then": {},
+            "else": {"properties": {"sourceArticles": {"minItems": 1}}}
+          },
+          {
+            "if": {"properties": {"period": {"properties": {"status": {"const": "unknown"}}, "required": ["status"]}}, "required": ["period"]},
+            "then": {"properties": {"status": {"const": "bloqueado"}}}
+          }
+        ]
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "sources": {
+            "contains": {"properties": {"verificationStatus": {"enum": ["conflict", "withdrawn"]}}, "required": ["verificationStatus"]}
+          }
+        },
+        "required": ["sources"]
+      },
+      "then": {"properties": {"status": {"const": "bloqueado"}}}
+    }
+  ]
+}

@@ -30,6 +30,14 @@ pip install -r requirements-dev.txt
 python -m unittest discover -s tests -v
 ```
 
+## Pacote de transição RTC em rascunho
+
+[`data/transicao-rtc/0.1.0-draft.1/pacote.json`](data/transicao-rtc/0.1.0-draft.1/pacote.json) registra fontes primárias e uma amostra de dados de referência para revisão. Os hashes identificam os bytes dos PDFs consultados; não redistribuímos os PDFs. Os registros usam `revisao_especialista` ou `bloqueado` e **não devem ser consumidos como regra validada nem para cálculo/obrigação real**.
+
+A cobertura de obrigações por tipo de documento está explicitamente incompleta. O pacote separa alíquota de referência, redutor, obrigação documental e prazo; não calcula alíquota aplicada nem datas de vencimento. O índice CGIBS consultado já listava atos posteriores ao nº 15/2026, ainda não avaliados neste pacote. A [proposta de acordo ao STF divulgada pelo governo](https://www.gov.br/fazenda/pt-br/canais_atendimento/imprensa/notas-conjuntas/fazenda-agu-e-o-comite-gestor-do-ibs-acolhem-pedidos-de-setores-economicos-para-propor-ao-STF-prorrogacao-inicio-da-reforma-tributaria/) não é codificada como alteração vigente; atualizar o pacote após confirmação em fonte judicial/normativa. A licença/reutilização dos documentos de origem e toda interpretação dependem de revisão humana.
+
+O contrato `docs/schemas/pacote-transicao-rtc.v1.schema.json` valida estrutura, estado e proveniência. Uma validação de schema não confirma autenticidade, vigência, interpretação ou aplicação da norma.
+
 ## Licença
 
 Código aberto sob a [Apache License 2.0](LICENSE). A licença não concede direito de uso das marcas BrasilStack; materiais de terceiros seguem as próprias licenças.
